@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  cutetodo:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data          # tasks persist outside container
+      - ./exports:/app/exports    # exports persist too
+    restart: unless-stopped
+    environment:
+      - FLET_SECRET_KEY=your-secret-key-here
